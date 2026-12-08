@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}
+Beranda | DIAB-CARE
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                MACHINE LEARNING · HEALTH DATA
+            </span>
+
+            <h1>
+                Memahami Data Diabetes Melalui
+                <span>Teknologi.</span>
+            </h1>
+
+            <p>
+                DIAB-CARE merupakan aplikasi akademik yang
+                menerapkan algoritma Random Forest untuk
+                melakukan klasifikasi berdasarkan indikator
+                kesehatan.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{{ url_for('prediksi') }}" class="btn">
+                    Mulai Klasifikasi →
+                </a>
+
+                <a href="{{ url_for('model_info') }}"
+                   class="btn btn-outline">
+                    Pelajari Model
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                Platform penelitian berbasis Machine Learning
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-card">
+
+                <div class="visual-heading">
+                    <span class="brand-icon">+</span>
+                    <b>DIAB-CARE INSIGHT</b>
+                    <span class="status-dot"></span>
+                </div>
+
+                <div class="visual-chart">
+
+                    <svg viewBox="0 0 360 110">
+
+                        <path d="M0 55 H65 L85 55 L100 20 L119 85 L137 42 L151 55 H205 L220 55 L236 32 L250 75 L267 55 H360"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="visual-stats">
+
+                    <div>
+                        <small>ALGORITMA</small>
+                        <b>Random Forest</b>
+                    </div>
+
+                    <div>
+                        <small>DATA</small>
+                        <b>Health Indicators</b>
+                    </div>
+
+                </div>
+
+                <span class="visual-label">
+                    Data-driven analysis
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                TENTANG PLATFORM
+            </span>
+
+            <h2>
+                Teknologi untuk Memahami Data Kesehatan
+            </h2>
+
+            <p>
+                Pelajari proses pengolahan data dan klasifikasi
+                menggunakan algoritma Machine Learning.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <span class="feature-number">01</span>
+
+                <h3>Input Indikator</h3>
+
+                <p>
+                    Masukkan informasi indikator kesehatan
+                    sesuai dengan kategori pada dataset.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <span class="feature-number">02</span>
+
+                <h3>Klasifikasi Model</h3>
+
+                <p>
+                    Algoritma Random Forest memproses data
+                    dan menghasilkan kelas klasifikasi.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <span class="feature-number">03</span>
+
+                <h3>Evaluasi Model</h3>
+
+                <p>
+                    Pelajari hasil evaluasi model melalui
+                    beberapa metrik pengujian.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta">
+
+    <div class="container cta-content">
+
+        <div>
+
+            <span class="eyebrow light">
+                MULAI EKSPLORASI
+            </span>
+
+            <h2>
+                Kenali Cara Kerja Klasifikasi Berbasis Data.
+            </h2>
+
+            <p>
+                Gunakan halaman prediksi sebagai simulasi akademik.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('prediksi') }}"
+           class="btn btn-white">
+            Buka Halaman Prediksi →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}
+Model | DIAB-CARE
+{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+
+    <div class="container">
+
+        <span class="eyebrow">DIAB-CARE / MODEL</span>
+
+        <h1>Metode dan Evaluasi Model</h1>
+
+        <p>
+            Informasi algoritma Random Forest dan hasil
+            pengujian model.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading left">
+
+            <span class="eyebrow">ALGORITMA</span>
+
+            <h2>Random Forest Classifier</h2>
+
+            <p>
+                Random Forest merupakan algoritma klasifikasi
+                yang menggabungkan sejumlah decision tree
+                untuk menghasilkan prediksi.
+            </p>
+
+        </div>
+
+
+        <div class="metrics-grid">
+
+            <div class="metric-card">
+
+                <span>Accuracy</span>
+
+                <strong>
+                    {% if metrics.get('accuracy') is not none %}
+                    {{ "%.2f"|format(metrics.get('accuracy') * 100) }}%
+                    {% else %}
+                    —
+                    {% endif %}
+                </strong>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <span>Precision</span>
+
+                <strong>
+                    {% if metrics.get('precision') is not none %}
+                    {{ "%.2f"|format(metrics.get('precision') * 100) }}%
+                    {% else %}
+                    —
+                    {% endif %}
+                </strong>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <span>Recall</span>
+
+                <strong>
+                    {% if metrics.get('recall') is not none %}
+                    {{ "%.2f"|format(metrics.get('recall') * 100) }}%
+                    {% else %}
+                    —
+                    {% endif %}
+                </strong>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <span>F1 Score</span>
+
+                <strong>
+                    {% if metrics.get('f1') is not none %}
+                    {{ "%.2f"|format(metrics.get('f1') * 100) }}%
+                    {% else %}
+                    —
+                    {% endif %}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        {% if metrics %}
+
+        <div class="panel">
+
+            <h3>Informasi Eksperimen</h3>
+
+            <p>
+                Dataset: {{ metrics.get('dataset_name', '-') }}
+            </p>
+
+            <p>
+                Jumlah data: {{ metrics.get('rows', '-') }}
+            </p>
+
+            <p>
+                Data latih: {{ metrics.get('train_rows', '-') }}
+            </p>
+
+            <p>
+                Data uji: {{ metrics.get('test_rows', '-') }}
+            </p>
+
+        </div>
+
+        {% else %}
+
+        <div class="notice">
+            Metrik belum tersedia. Jalankan train_model.py
+            terlebih dahulu.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

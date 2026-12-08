@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}DIAB-CARE{% endblock %}
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="container nav">
+
+        <a href="{{ url_for('index') }}" class="brand">
+
+            <span class="brand-icon">D</span>
+
+            <span>
+                <b>DIAB-CARE</b>
+                <small>DIABETES CLASSIFICATION</small>
+            </span>
+
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">
+            ☰
+        </button>
+
+        <nav id="navLinks">
+
+            <a href="{{ url_for('index') }}"
+               class="{% if active == 'home' %}active{% endif %}">
+                Beranda
+            </a>
+
+            <a href="{{ url_for('prediksi') }}"
+               class="{% if active == 'prediksi' %}active{% endif %}">
+                Prediksi
+            </a>
+
+            <a href="{{ url_for('model_info') }}"
+               class="{% if active == 'model' %}active{% endif %}">
+                Model
+            </a>
+
+            <a href="{{ url_for('edukasi') }}"
+               class="{% if active == 'edukasi' %}active{% endif %}">
+                Edukasi
+            </a>
+
+            <a href="{{ url_for('tentang') }}"
+               class="{% if active == 'tentang' %}active{% endif %}">
+                Tentang
+            </a>
+
+        </nav>
+
+        <a href="{{ url_for('prediksi') }}"
+           class="btn btn-small nav-cta">
+            Mulai Prediksi →
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div>
+
+            <div class="brand footer-brand">
+
+                <span class="brand-icon">D</span>
+
+                <span>
+                    <b>DIAB-CARE</b>
+                    <small>DIABETES CLASSIFICATION</small>
+                </span>
+
+            </div>
+
+            <p>
+                Platform klasifikasi diabetes berbasis
+                Machine Learning untuk keperluan akademik.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>Navigasi</h4>
+
+            <a href="{{ url_for('index') }}">Beranda</a>
+            <a href="{{ url_for('prediksi') }}">Prediksi</a>
+            <a href="{{ url_for('model_info') }}">Model</a>
+
+        </div>
+
+        <div>
+
+            <h4>Informasi</h4>
+
+            <p>
+                Hasil klasifikasi merupakan keluaran model penelitian,
+                bukan diagnosis medis.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 DIAB-CARE | Academic Machine Learning Project
+
+    </div>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+
+</body>
+
+</html>
